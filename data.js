@@ -1,0 +1,29 @@
+'use strict';
+
+const KATEGORI_AWAL = [
+  { id: 1, nama: 'Tas & Aksesori' },
+  { id: 2, nama: 'Keramik' },
+  { id: 3, nama: 'Perhiasan' },
+  { id: 4, nama: 'Peralatan Rumah' },
+  { id: 5, nama: 'Tekstil' },
+  { id: 6, nama: 'Dekorasi' }
+];
+
+const ARTISAN_AWAL = [
+  { id: 1, nama: 'Rumah Sari', bio: 'Kami membuat barang-barang sederhana yang bisa menemani aktivitas sehari-hari. Setiap produk dikerjakan dalam jumlah terbatas.', keahlian: 'Kerajinan kain dan aksesori', kota: 'Yogyakarta', status: 'aktif' },
+  { id: 2, nama: 'Ruang Tanah', bio: 'Studio kecil yang membuat keramik dengan bentuk sederhana dan warna alami.', keahlian: 'Keramik handmade', kota: 'Bandung', status: 'aktif' },
+  { id: 3, nama: 'Bumi Anyam', bio: 'Mengolah bahan alam menjadi produk yang fungsional.', keahlian: 'Anyaman', kota: 'Lombok', status: 'aktif' },
+  { id: 4, nama: 'Kayu Manis Studio', bio: 'Studio kecil yang mengolah kayu bekas menjadi barang dekorasi.', keahlian: 'Ukiran kayu', kota: 'Jepara', status: 'menunggu' }
+];
+
+const PRODUK_AWAL = [
+  { id: 1, artisanId: 1, kategoriId: 1, nama: 'Tas Anyaman Rami', deskripsi: 'Tas anyaman rami untuk menemani kegiatan harian. Dibuat secara manual dengan detail yang sederhana.', bahan: 'Serat rami', ukuran: '30 × 25 cm', harga: 125000, stok: 12, terjual: 18, emoji: '👜', foto: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 2, artisanId: 2, kategoriId: 2, nama: 'Cangkir Keramik', deskripsi: 'Cangkir keramik buatan tangan dengan glasir warna natural. Setiap cangkir memiliki karakter yang sedikit berbeda.', bahan: 'Tanah liat dan glasir', ukuran: 'Tinggi 9 cm', harga: 85000, stok: 20, terjual: 25, emoji: '🏺', foto: 'https://images.unsplash.com/photo-1514228742587-6b1558f66b7a?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1514228742587-6b1558f66b7a?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1514228742587-6b1558f66b7a?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 3, artisanId: 1, kategoriId: 3, nama: 'Gelang Manik Bumi', deskripsi: 'Gelang manik dengan paduan warna hangat. Cocok dipakai sehari-hari atau dijadikan hadiah.', bahan: 'Manik kaca dan tali elastis', ukuran: 'Lingkar 17 cm', harga: 45000, stok: 30, terjual: 32, emoji: '📿', foto: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 4, artisanId: 2, kategoriId: 4, nama: 'Mangkuk Keramik Natural', deskripsi: 'Mangkuk serbaguna untuk sajian atau pajangan meja. Finishing dibuat satu per satu.', bahan: 'Keramik stoneware', ukuran: 'Diameter 14 cm', harga: 95000, stok: 15, terjual: 14, emoji: '🥣', foto: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 5, artisanId: 1, kategoriId: 5, nama: 'Pouch Kain Motif', deskripsi: 'Pouch kain untuk menyimpan perlengkapan kecil agar lebih rapi saat bepergian.', bahan: 'Kain katun', ukuran: '20 × 14 cm', harga: 55000, stok: 24, terjual: 11, emoji: '🧶', foto: 'https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 6, artisanId: 3, kategoriId: 6, nama: 'Vas Anyaman Mini', deskripsi: 'Aksen dekorasi bernuansa alami untuk meja atau sudut ruangan.', bahan: 'Rotan', ukuran: 'Tinggi 18 cm', harga: 78000, stok: 9, terjual: 9, emoji: '🪵', foto: 'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85', fotos: ['https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85&crop=entropy&h=900', 'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85&crop=left&h=900'], status: 'disetujui', catatan: '' },
+  { id: 7, artisanId: 1, kategoriId: 1, nama: 'Tas Rajut Mini', deskripsi: 'Tas rajut kecil untuk dompet dan ponsel. Dirajut manual dengan benang katun.', bahan: 'Benang katun', ukuran: '18 × 15 cm', harga: 98000, stok: 10, terjual: 0, emoji: '👜', foto: '', fotos: [], status: 'menunggu', catatan: '' },
+  { id: 8, artisanId: 1, kategoriId: 3, nama: 'Kalung Manik Kaca', deskripsi: 'Kalung manik kaca dengan warna lembut untuk pemakaian harian.', bahan: 'Manik kaca', ukuran: '', harga: 65000, stok: 14, terjual: 0, emoji: '📿', foto: '', fotos: [], status: 'revisi', catatan: 'Tambahkan foto yang lebih jelas dan cantumkan panjang kalung.' },
+  { id: 9, artisanId: 2, kategoriId: 2, nama: 'Piring Keramik Glasir', deskripsi: 'Piring keramik buatan tangan dengan glasir hijau natural.', bahan: 'Keramik stoneware', ukuran: 'Diameter 22 cm', harga: 110000, stok: 8, terjual: 0, emoji: '🏺', foto: '', fotos: [], status: 'menunggu', catatan: '' }
+];
